@@ -1,6 +1,6 @@
 import { baseConfig } from '@enormora/eslint-config-base';
 import { mochaNodeAssertConfig } from '@enormora/eslint-config-mocha-node-assert';
-import { nodeConfig, nodeConfigFileConfig } from '@enormora/eslint-config-node';
+import { nodeConfig, nodeConfigFileConfig, nodeEntryPointFileConfig } from '@enormora/eslint-config-node';
 import { typescriptConfig } from '@enormora/eslint-config-typescript';
 
 export default [
@@ -47,6 +47,10 @@ export default [
         rules: {
             'max-lines-per-function': [ 'error', { max: 50, skipBlankLines: true, skipComments: true } ]
         }
+    },
+    {
+        ...nodeEntryPointFileConfig,
+        files: [ 'packtory.config.js' ]
     },
     {
         ...nodeConfigFileConfig,
