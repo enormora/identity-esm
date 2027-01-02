@@ -2,7 +2,6 @@ const testFiles = String.raw`\.test\.ts$`;
 const entryPoints = [
     String.raw`^source/index\.ts$`,
     String.raw`^tool-configurations/[^/]+\.config\.(js|ts)$`,
-    String.raw`^(eslint|packtory)\.config\.js$`,
     testFiles
 ];
 

@@ -50,15 +50,10 @@ export default [
     },
     {
         ...nodeEntryPointFileConfig,
-        files: [ 'packtory.config.js' ]
+        files: [ 'tool-configurations/packtory.config.js' ]
     },
     {
         ...nodeConfigFileConfig,
-        files: [
-            'eslint.config.js',
-            'mocha.config.json',
-            'packtory.config.js',
-            'tool-configurations/*.config.js'
-        ]
+        files: [ 'tool-configurations/mocha.config.json', 'tool-configurations/*.config.js' ]
     }
 ];
