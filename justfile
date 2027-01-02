@@ -7,7 +7,7 @@ compile:
     tsc --build
 
 eslint *OPTIONS:
-    eslint . --max-warnings 0 {{OPTIONS}}
+    eslint --config tool-configurations/eslint.config.js . --max-warnings 0 {{OPTIONS}}
 
 eslint-fix: (eslint '--fix')
 
@@ -15,7 +15,7 @@ lint-filename:
     ls-lint -config tool-configurations/ls-lint.yml
 
 lint-dependencies:
-    depcruise source tool-configurations eslint.config.js packtory.config.js --config tool-configurations/dependency-cruiser.config.js
+    depcruise source tool-configurations --config tool-configurations/dependency-cruiser.config.js
 
 lint-unused-code:
     knip --config tool-configurations/knip.json
@@ -29,33 +29,33 @@ lint: eslint lint-filename lint-dependencies lint-unused-code lint-duplication
 lint-fix: eslint-fix
 
 test-unit:
-    mocha --config mocha.config.json
+    mocha --config tool-configurations/mocha.config.json
 
 test-unit-coverage:
-    c8 --config .c8rc.json just test-unit
+    c8 --config tool-configurations/c8.json just test-unit
 
 test: test-unit-coverage packtory-dry-run
 
 packtory-dry-run: compile
-    packtory publish
+    packtory publish --config tool-configurations/packtory.config.js
 
 release-plan: compile
-    packtory release
+    packtory release --config tool-configurations/packtory.config.js
 
 release-diff: compile
-    packtory release-diff
+    packtory release-diff --config tool-configurations/packtory.config.js
 
 changelog: compile
-    packtory changelog
+    packtory changelog --config tool-configurations/packtory.config.js
 
 prepare-release: compile
-    packtory release-pull-request maintain --no-dry-run
+    packtory release-pull-request maintain --config tool-configurations/packtory.config.js --no-dry-run
 
 publish-release: compile
-    packtory release --publish --tag --push --github-release --no-dry-run
+    packtory release --config tool-configurations/packtory.config.js --publish --tag --push --github-release --no-dry-run
 
 validate-release-pr:
-    packtory release-pull-request validate
+    packtory release-pull-request validate --config tool-configurations/packtory.config.js
 
 authorize-release-publish *OPTIONS:
-    packtory release-pull-request authorize-publish {{OPTIONS}}
+    packtory release-pull-request authorize-publish --config tool-configurations/packtory.config.js {{OPTIONS}}
